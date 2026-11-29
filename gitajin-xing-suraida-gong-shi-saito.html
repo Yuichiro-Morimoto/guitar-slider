@@ -1,0 +1,691 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>ギター進行スライダー 公式サイト</title>
+<meta name="description" content="パッドをなぞるだけで、コード進行から曲ができる。理論が分からなくても、指の感覚で作曲できるアコースティックギター専用アプリ「ギター進行スライダー」の公式サイト。使い方をアニメーションで詳しく解説します。" />
+<meta property="og:title" content="ギター進行スライダー 公式サイト" />
+<meta property="og:description" content="パッドをなぞるだけで、コード進行から曲ができる。理論が分からなくても、指の感覚で作曲できます。" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="ギター進行スライダー" />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content="ギター進行スライダー 公式サイト" />
+<meta name="twitter:description" content="パッドをなぞるだけで、コード進行から曲ができる。指の感覚で作曲できるアコギ専用アプリ。" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"無料で使えますか？","acceptedAnswer":{"@type":"Answer","text":"はい、無料で使えます。ブラウザでそのまま開いて、すぐに弾けます。"}},{"@type":"Question","name":"登録やログインは必要ですか？","acceptedAnswer":{"@type":"Answer","text":"いいえ、登録は不要です。ページを開けばそのまま使えます。"}},{"@type":"Question","name":"ブラウザで使えますか？アプリのインストールは必要ですか？","acceptedAnswer":{"@type":"Answer","text":"ブラウザで使えます。インストールは不要で、スマホでもパソコンでも開けます。"}},{"@type":"Question","name":"ギターを持っていなくても遊べますか？","acceptedAnswer":{"@type":"Answer","text":"はい、遊べます。画面の中でコードが鳴るので、ギターがなくても進行づくりを楽しめます。コード図も出るので、ギターの練習にも使えます。"}}]}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --blue:#01A1DD; --blue-dark:#0183B5; --blue-soft:#E3F3FA; --blue-line:#C9E6F2;
+    --navy:#10293D; --ink:#142C3E; --muted:#5E7A8C; --bg:#F0F8FB; --surface:#FFFFFF;
+    --warm:#E8930C; --sad:#5E7E96;
+    --radius:20px;
+    color-scheme: light dark;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{ --ink:#E8F3F8; --muted:#9FBCCB; --bg:#0A1B28; --surface:#122A3D; --blue-soft:#16364C; --blue-line:#1F4A66; --navy:#0A1E2E; }
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans JP",system-ui,sans-serif;-webkit-font-smoothing:antialiased;}
+  h1,h2,h3,.rounded{font-family:"M PLUS Rounded 1c","Noto Sans JP",sans-serif;}
+  button,a{min-height:44px;}
+  .wrap{max-width:880px;margin:0 auto;padding:0 20px;}
+  a.cta{display:inline-flex;align-items:center;gap:10px;background:var(--blue);color:#fff;text-decoration:none;font-family:"M PLUS Rounded 1c",sans-serif;font-weight:800;font-size:18px;padding:16px 34px;border-radius:999px;box-shadow:0 10px 24px rgba(1,161,221,.35);transition:transform .15s, background .15s;}
+  a.cta:hover{background:var(--blue-dark);transform:translateY(-2px);}
+  a.cta .arrow{font-size:20px;}
+
+  /* ---------- HERO ---------- */
+  .hero{padding:56px 0 8px;text-align:center;}
+  .hero-badge{display:inline-block;background:var(--blue-soft);color:var(--blue-dark);font-weight:700;font-size:13px;padding:6px 14px;border-radius:999px;margin-bottom:18px;}
+  @media (prefers-color-scheme: dark){ .hero-badge{color:#7ED3F5;} }
+  .hero h1{font-size:clamp(32px,7vw,52px);font-weight:800;margin:0 0 14px;letter-spacing:.02em;line-height:1.25;}
+  .hero h1 .accent{color:var(--blue);}
+  .hero p.lead{font-size:clamp(16px,3.6vw,20px);color:var(--muted);margin:0 auto 28px;max-width:560px;line-height:1.8;font-weight:500;}
+  .hero-cta-note{font-size:13px;color:var(--muted);margin-top:12px;}
+  .silent-note{font-size:13px;color:var(--muted);background:var(--blue-soft);border-radius:10px;padding:9px 14px;margin:14px auto 0;max-width:520px;line-height:1.7;text-align:center;}
+  .hero-demo .pad{height:112px;}
+  .hero-demo .knob{width:40px;height:40px;margin:-20px 0 0 -20px;border-radius:11px;}
+  .hero-teaser-label{text-align:center;font-size:12.5px;color:var(--muted);font-weight:700;margin-top:10px;letter-spacing:.02em;}
+  .phase-dots{display:flex;gap:6px;justify-content:center;margin:0 0 10px;}
+  .phase-dots span{width:26px;height:26px;border-radius:50%;border:2px solid var(--blue-line);color:var(--muted);font-family:"M PLUS Rounded 1c",sans-serif;font-weight:800;font-size:13px;display:flex;align-items:center;justify-content:center;transition:all .3s;background:var(--surface);}
+  .phase-dots span.on{background:var(--blue);border-color:var(--blue);color:#fff;transform:scale(1.12);}
+  .demo-sub-label{font-family:"M PLUS Rounded 1c",sans-serif;font-weight:800;font-size:14px;color:var(--blue-dark);margin:16px 0 2px;}
+  @media (prefers-color-scheme: dark){ .demo-sub-label{color:#7ED3F5;} }
+  .demo-note{font-size:12.5px;color:var(--muted);line-height:1.7;margin-top:10px;text-align:center;}
+  .cassette.now-playing{border-color:var(--blue) !important;box-shadow:0 0 0 4px rgba(1,161,221,.35) !important;background:#EAF7FD;opacity:1 !important;transform:translateX(4px);}
+  @media (prefers-color-scheme: dark){ .cassette.now-playing{background:#174A68;} }
+  .through-btn.playing{box-shadow:0 0 0 4px rgba(1,161,221,.5);}
+  .mid-cta{text-align:center;padding:28px 20px 8px;}
+  .mid-cta p{color:var(--muted);font-size:14.5px;margin:0 0 16px;}
+  .faq{padding:48px 0 8px;}
+  .faq h2{text-align:center;font-size:clamp(24px,5vw,32px);font-weight:800;margin:0 0 24px;}
+  .faq-item{background:var(--surface);border:1.5px solid var(--blue-line);border-radius:16px;padding:18px 20px;margin-bottom:12px;}
+  .faq-item h3{font-size:16px;font-weight:800;margin:0 0 6px;}
+  .faq-item h3::before{content:"Q. ";color:var(--blue);}
+  .faq-item p{color:var(--muted);font-size:14.5px;line-height:1.85;margin:0;}
+  .faq-item p::before{content:"A. ";font-weight:700;color:var(--ink);}
+
+  /* ---------- DEMO COMMON ---------- */
+  .demo{background:var(--surface);border:1.5px solid var(--blue-line);border-radius:24px;padding:18px;box-shadow:0 8px 28px rgba(16,60,90,.07);}
+  .hero-demo{max-width:520px;margin:36px auto 0;text-align:left;}
+  .pad{position:relative;height:190px;border-radius:16px;overflow:hidden;background:linear-gradient(90deg,#7C9DB2 0%,#01A1DD 52%,#E8A33D 100%);}
+  .pad::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,255,255,.34),rgba(255,255,255,0) 55%);}
+  .pad .cross-v{position:absolute;left:50%;top:0;bottom:0;border-left:2px dashed rgba(255,255,255,.65);}
+  .pad .cross-h{position:absolute;top:50%;left:0;right:0;border-top:2px dashed rgba(255,255,255,.45);}
+  .pad .tag{position:absolute;font-family:"M PLUS Rounded 1c",sans-serif;font-weight:700;font-size:12.5px;background:rgba(255,255,255,.72);color:#17394F;padding:5px 12px;border-radius:999px;}
+  .pad .tag.tl{left:10px;bottom:10px;} .pad .tag.tr{right:10px;bottom:10px;}
+  .pad .tag.topc{left:50%;transform:translateX(-50%);top:10px;background:transparent;color:#fff;text-shadow:0 1px 4px rgba(0,0,0,.25);}
+  .knob{position:absolute;width:52px;height:52px;margin:-26px 0 0 -26px;border-radius:14px;border:2.5px dashed rgba(255,255,255,.95);background:rgba(255,255,255,.14);left:50%;top:50%;z-index:3;}
+  .knob::after{content:"";position:absolute;inset:0;margin:auto;width:14px;height:14px;border-radius:50%;background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.3);}
+  .knob .pulse{position:absolute;inset:-3px;border-radius:16px;border:2.5px solid rgba(255,255,255,.9);animation:pulseRing 1.8s ease-out infinite;}
+  @keyframes pulseRing{0%{transform:scale(.85);opacity:.9}70%{transform:scale(1.25);opacity:0}100%{opacity:0}}
+  .finger{position:absolute;z-index:4;width:30px;height:30px;margin:8px 0 0 8px;border-radius:50%;background:radial-gradient(circle at 38% 34%,#FFE3C2,#F2B183);border:2px solid rgba(255,255,255,.85);box-shadow:0 4px 10px rgba(0,0,0,.28);pointer-events:none;}
+  .axis-row{display:flex;justify-content:space-between;margin-top:10px;font-family:"M PLUS Rounded 1c",sans-serif;font-weight:700;font-size:13.5px;}
+  .axis-row .sad{color:var(--sad);} .axis-row .bright{color:var(--warm);}
+  .axis-row .dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin:0 5px;vertical-align:1px;}
+  .mini-cards{display:flex;gap:8px;margin-top:14px;}
+  .mini-card{flex:1 1 0;min-width:0;background:var(--surface);border:1.5px solid var(--blue-line);border-radius:14px;padding:10px 4px 8px;text-align:center;transition:background .3s,border-color .3s,transform .3s;}
+  .mini-card .cname{font-family:"M PLUS Rounded 1c",sans-serif;font-weight:800;font-size:clamp(14px,4.2vw,21px);white-space:nowrap;line-height:1.2;}
+  .mini-card .diagram{margin-top:6px;display:flex;justify-content:center;}
+  .mini-card .diagram svg{width:min(58px,100%);height:auto;}
+  .mini-card.fading{opacity:.25;transform:translateY(3px);}
+  .mini-card.lit{background:#D8F0FB;border-color:var(--blue);transform:translateY(-3px);box-shadow:0 6px 16px rgba(1,161,221,.3);}
+  @media (prefers-color-scheme: dark){ .mini-card.lit{background:#174A68;} }
+  .zone-label{text-align:center;font-family:"M PLUS Rounded 1c",sans-serif;font-weight:800;font-size:15px;color:var(--blue-dark);min-height:22px;margin-top:12px;transition:opacity .3s;}
+  @media (prefers-color-scheme: dark){ .zone-label{color:#7ED3F5;} }
+
+  /* ---------- STEPS ---------- */
+  .steps{padding:64px 0 8px;}
+  .steps-head{text-align:center;margin-bottom:8px;}
+  .steps-head h2{font-size:clamp(26px,5.5vw,36px);font-weight:800;margin:0 0 8px;}
+  .steps-head p{color:var(--muted);margin:0;font-size:15px;}
+  .step{display:grid;grid-template-columns:1fr;gap:20px;padding:40px 0;border-bottom:1.5px dashed var(--blue-line);}
+  .step:last-child{border-bottom:none;}
+  @media(min-width:760px){ .step{grid-template-columns:1fr 1fr;align-items:center;gap:36px;} .step.flip .step-text{order:2;} }
+  .step-num{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:50%;background:var(--blue);color:#fff;font-family:"M PLUS Rounded 1c",sans-serif;font-weight:800;font-size:18px;margin-bottom:12px;}
+  .step-text h3{font-size:clamp(21px,4.6vw,26px);font-weight:800;margin:0 0 10px;line-height:1.4;}
+  .step-text p{color:var(--muted);line-height:1.9;margin:0;font-size:15.5px;}
+  .step-text p strong{color:var(--ink);}
+  .step-text ul{margin:12px 0 0;padding:0;list-style:none;}
+  .step-text ul li{padding:5px 0 5px 24px;position:relative;color:var(--muted);font-size:14.5px;line-height:1.7;}
+  .step-text ul li::before{content:"";position:absolute;left:2px;top:13px;width:9px;height:9px;border-radius:50%;background:var(--blue);}
+
+  /* play bar demo */
+  .playbar{background:var(--navy);border-radius:18px;padding:14px 16px;display:flex;align-items:center;gap:12px;margin-top:14px;}
+  .playbtn{flex:none;width:52px;height:52px;border-radius:50%;background:var(--blue);display:flex;align-items:center;justify-content:center;animation:playPulse 4s ease-in-out infinite;}
+  .playbtn svg{margin-left:3px;}
+  @keyframes playPulse{0%,8%{transform:scale(1)}4%{transform:scale(.88)}12%,100%{transform:scale(1)}}
+  .drumbtn{flex:none;border:2px solid rgba(255,255,255,.55);color:#fff;border-radius:999px;padding:9px 16px;font-family:"M PLUS Rounded 1c",sans-serif;font-weight:700;font-size:14px;display:flex;align-items:center;gap:7px;}
+  .metro{margin-left:auto;flex:none;text-align:center;color:#fff;background:rgba(255,255,255,.09);border-radius:12px;padding:8px 12px 6px;min-width:74px;}
+  .metro .bpm{font-family:"M PLUS Rounded 1c",sans-serif;font-weight:800;font-size:16px;}
+  .metro .bpm small{font-size:10px;font-weight:700;opacity:.75;}
+  .pendulum{width:34px;height:30px;margin:0 auto;position:relative;}
+  .pendulum .arm{position:absolute;left:50%;bottom:2px;width:3px;height:26px;margin-left:-1.5px;background:#fff;border-radius:2px;transform-origin:bottom center;animation:swing 1.043s ease-in-out infinite alternate;}
+  .pendulum .arm::before{content:"";position:absolute;top:-6px;left:50%;transform:translateX(-50%);width:9px;height:9px;border-radius:50%;background:var(--blue);}
+  .pendulum .base{position:absolute;bottom:0;left:50%;transform:translateX(-50%);width:7px;height:7px;border-radius:50%;background:#fff;}
+  @keyframes swing{from{transform:rotate(-26deg)}to{transform:rotate(26deg)}}
+  .seq-cards .mini-card{animation:seqLit 4s linear infinite;}
+  .seq-cards .mini-card:nth-child(2){animation-delay:1s;} .seq-cards .mini-card:nth-child(3){animation-delay:2s;} .seq-cards .mini-card:nth-child(4){animation-delay:3s;}
+  @keyframes seqLit{0%,22%{background:#D8F0FB;border-color:var(--blue);transform:translateY(-3px);box-shadow:0 6px 16px rgba(1,161,221,.3);}30%,100%{background:var(--surface);border-color:var(--blue-line);transform:none;box-shadow:none;}}
+  @media (prefers-color-scheme: dark){ @keyframes seqLit{0%,22%{background:#174A68;border-color:var(--blue);transform:translateY(-3px);}30%,100%{background:var(--surface);border-color:var(--blue-line);transform:none;}} }
+
+  /* cassette demo */
+  .cassette{border:1.5px solid var(--blue-line);border-radius:16px;padding:12px;margin-top:10px;background:var(--surface);transition:border-color .3s, box-shadow .3s, opacity .5s, transform .5s;}
+  .cassette .chead{display:flex;align-items:center;gap:9px;}
+  .cassette .cnum{flex:none;width:26px;height:26px;border-radius:50%;background:var(--blue);color:#fff;font-family:"M PLUS Rounded 1c",sans-serif;font-weight:800;font-size:13.5px;display:flex;align-items:center;justify-content:center;}
+  .cassette .ctitle{font-family:"M PLUS Rounded 1c",sans-serif;font-weight:800;font-size:15px;}
+  .cassette .handle{margin-left:auto;color:var(--muted);font-size:17px;letter-spacing:2px;cursor:grab;}
+  .cassette .mini-cards{margin-top:10px;}
+  .cassette .mini-card{padding:7px 2px 5px;border-radius:10px;}
+  .cassette .mini-card .cname{font-size:clamp(12px,3.6vw,17px);}
+  .cassette .mini-card .diagram svg{width:min(42px,100%);}
+  .cassette.selected{border-color:var(--blue);box-shadow:0 0 0 3px rgba(1,161,221,.25);}
+  .cassette{max-height:240px;overflow:hidden;transition:border-color .3s, box-shadow .3s, opacity .45s, transform .45s, max-height .55s ease, padding .55s ease, margin .55s ease;}
+  .cassette.hidden-row{opacity:0;transform:translateY(14px);pointer-events:none;max-height:0;padding-top:0;padding-bottom:0;margin-top:0;border-color:transparent;}
+  .cassette.dragging{transform:translateY(-8px) scale(1.015);box-shadow:0 14px 28px rgba(16,60,90,.18);border-color:var(--blue);}
+  .edit-banner{display:none;align-items:center;gap:8px;background:var(--blue);color:#fff;font-family:"M PLUS Rounded 1c",sans-serif;font-weight:700;font-size:13.5px;border-radius:10px;padding:8px 14px;margin-top:12px;}
+  .edit-banner.show{display:flex;}
+  .add-link{text-align:center;font-family:"M PLUS Rounded 1c",sans-serif;font-weight:700;color:var(--blue-dark);font-size:14.5px;margin-top:14px;text-decoration:underline;text-underline-offset:4px;}
+  @media (prefers-color-scheme: dark){ .add-link{color:#7ED3F5;} }
+
+  /* sample demo */
+  .chips{display:flex;gap:8px;flex-wrap:wrap;}
+  .chip{border:2px solid var(--blue);color:var(--blue-dark);background:var(--surface);border-radius:999px;padding:9px 18px;font-family:"M PLUS Rounded 1c",sans-serif;font-weight:800;font-size:14.5px;min-height:44px;display:inline-flex;align-items:center;gap:7px;}
+  @media (prefers-color-scheme: dark){ .chip{color:#7ED3F5;} }
+  .chip.pressing{animation:chipPress 10s linear infinite;}
+  @keyframes chipPress{0%,6%{transform:scale(1);background:var(--surface)}3%{transform:scale(.92);background:#D8F0FB}10%,100%{transform:scale(1)}}
+  .chip.plain{border-color:var(--blue-line);color:var(--muted);}
+  .sample-rows .cassette{opacity:.16;}
+  .sample-rows.playing .cassette{animation:sampleLit 10s linear infinite;}
+  .sample-rows.playing .cassette:nth-child(2){animation-delay:.7s;} .sample-rows.playing .cassette:nth-child(3){animation-delay:1.4s;} .sample-rows.playing .cassette:nth-child(4){animation-delay:2.1s;} .sample-rows.playing .cassette:nth-child(5){animation-delay:2.8s;}
+  @keyframes sampleLit{0%{opacity:.16;transform:translateY(8px)}8%,55%{opacity:1;transform:none}62%,72%{opacity:1;border-color:var(--blue);box-shadow:0 0 0 3px rgba(1,161,221,.22)}80%,100%{opacity:1}}
+  .through-btn{margin-top:14px;background:var(--navy);color:#fff;border-radius:14px;text-align:center;padding:14px;font-family:"M PLUS Rounded 1c",sans-serif;font-weight:800;font-size:15.5px;animation:throughGlow 10s linear infinite;}
+  @keyframes throughGlow{0%,58%{box-shadow:none}66%,78%{box-shadow:0 0 0 4px rgba(1,161,221,.45)}86%,100%{box-shadow:none}}
+
+  /* save / share demo */
+  .sheet{background:#fff;border:1.5px solid var(--blue-line);border-radius:14px;padding:16px;color:#142C3E;animation:sheetIn 6s ease-in-out infinite;transform-origin:top center;}
+  @keyframes sheetIn{0%{opacity:.35;transform:scale(.96) translateY(6px)}18%,82%{opacity:1;transform:none}100%{opacity:.35;transform:scale(.96) translateY(6px)}}
+  .sheet .stitle{font-family:"M PLUS Rounded 1c",sans-serif;font-weight:800;font-size:14px;margin-bottom:4px;}
+  .sheet .smeta{font-size:11px;color:#5E7A8C;margin-bottom:10px;}
+  .sheet .mini-card{border-color:#C9E6F2;}
+  .action-row{display:flex;gap:10px;margin-top:14px;}
+  .action-btn{flex:1;border-radius:12px;padding:13px 8px;text-align:center;font-family:"M PLUS Rounded 1c",sans-serif;font-weight:800;font-size:14.5px;display:flex;align-items:center;justify-content:center;gap:8px;}
+  .action-btn.save{border:2px solid var(--blue);color:var(--blue-dark);background:var(--surface);animation:btnGlow 6s linear infinite;}
+  @media (prefers-color-scheme: dark){ .action-btn.save{color:#7ED3F5;} }
+  .action-btn.share{background:var(--blue);color:#fff;animation:btnGlow2 6s linear infinite;}
+  @keyframes btnGlow{0%,30%{box-shadow:none}40%,55%{box-shadow:0 0 0 4px rgba(1,161,221,.35)}65%,100%{box-shadow:none}}
+  @keyframes btnGlow2{0%,62%{box-shadow:none}72%,86%{box-shadow:0 0 0 4px rgba(1,161,221,.35)}96%,100%{box-shadow:none}}
+  .dl-arrow{display:inline-block;animation:dlBounce 6s linear infinite;}
+  @keyframes dlBounce{0%,34%{transform:translateY(0)}42%{transform:translateY(3px)}50%{transform:translateY(0)}58%,100%{transform:translateY(0)}}
+
+  /* ---------- FEATURES ---------- */
+  .features{padding:56px 0 8px;}
+  .features h2{text-align:center;font-size:clamp(26px,5.5vw,36px);font-weight:800;margin:0 0 30px;}
+  .feat-grid{display:grid;grid-template-columns:1fr;gap:14px;}
+  @media(min-width:640px){ .feat-grid{grid-template-columns:1fr 1fr;} }
+  .feat{background:var(--surface);border:1.5px solid var(--blue-line);border-radius:18px;padding:22px;}
+  .feat .icon{width:46px;height:46px;border-radius:13px;background:var(--blue-soft);display:flex;align-items:center;justify-content:center;margin-bottom:13px;}
+  .feat h3{font-size:17.5px;font-weight:800;margin:0 0 7px;}
+  .feat p{color:var(--muted);font-size:14.5px;line-height:1.85;margin:0;}
+  .axis-fig{margin-top:14px;height:86px;border-radius:12px;position:relative;background:linear-gradient(180deg,#BFE6F6,#F4FBFE);overflow:hidden;}
+  @media (prefers-color-scheme: dark){ .axis-fig{background:linear-gradient(180deg,#174A68,#122A3D);} }
+  .axis-fig .lvl{position:absolute;left:12px;right:12px;display:flex;justify-content:space-between;font-family:"M PLUS Rounded 1c",sans-serif;font-weight:700;font-size:12px;}
+  .axis-fig .lvl.top{top:9px;color:var(--blue-dark);} .axis-fig .lvl.bot{bottom:9px;color:var(--muted);}
+  @media (prefers-color-scheme: dark){ .axis-fig .lvl.top{color:#7ED3F5;} }
+  .axis-fig .riser{position:absolute;left:50%;bottom:8px;transform:translateX(-50%);font-size:19px;color:var(--blue);animation:rise 2.6s ease-in-out infinite alternate;}
+  @keyframes rise{from{transform:translate(-50%,14px)}to{transform:translate(-50%,-32px)}}
+
+  /* ---------- BOTTOM CTA / FOOTER ---------- */
+  .bottom-cta{text-align:center;padding:64px 0 20px;}
+  .bottom-cta h2{font-size:clamp(24px,5.4vw,34px);font-weight:800;margin:0 0 10px;line-height:1.45;}
+  .bottom-cta p{color:var(--muted);margin:0 0 26px;font-size:15.5px;}
+  footer{border-top:1.5px solid var(--blue-line);margin-top:44px;padding:26px 0 40px;text-align:center;color:var(--muted);font-size:13.5px;}
+  footer .made{font-family:"M PLUS Rounded 1c",sans-serif;font-weight:700;}
+  @media (prefers-reduced-motion: reduce){
+    *,*::before,*::after{animation-duration:.01s !important;animation-iteration-count:1 !important;transition-duration:.01s !important;}
+    html{scroll-behavior:auto;}
+  }
+</style>
+</head>
+<body>
+
+<!-- ================= HERO ================= -->
+<header class="hero wrap">
+  <span class="hero-badge">アコースティックギター専用</span>
+  <h1>ギター進行<br><span class="accent">スライダー</span></h1>
+  <p class="lead">パッドをなぞるだけで、コード進行から曲ができる。<br>理論が分からなくても、指の感覚で作曲できます。</p>
+  <a class="cta" href="https://yuichiro-morimoto.github.io/guitar-slider/" id="ctaTop">アプリを開く <span class="arrow">→</span></a>
+  <p class="hero-cta-note">無料・ブラウザですぐ弾けます</p>
+
+  <div class="demo hero-demo" aria-hidden="true">
+    <div class="pad" id="heroPad">
+      <div class="cross-v"></div><div class="cross-h"></div>
+      <span class="tag topc" id="heroZone">おだやか</span>
+      <div class="knob" id="heroKnob"><span class="pulse"></span></div>
+    </div>
+    <div class="mini-cards" id="heroCards"></div>
+    <div class="hero-teaser-label">予告編 — コードが次々生まれます（詳しくは下のステップ1へ）</div>
+  </div>
+  <p class="silent-note">このページのデモは無音です。実際のアプリでは音が鳴って、自分で動かせます。</p>
+</header>
+
+<!-- ================= STEPS ================= -->
+<section class="steps wrap">
+  <div class="steps-head">
+    <h2>使い方</h2>
+    <p>5つのステップで、進行づくりから1曲の完成まで。</p>
+  </div>
+
+  <!-- STEP 1 -->
+  <article class="step">
+    <div class="step-text">
+      <span class="step-num">1</span>
+      <h3>パッドをドラッグして、<br>雰囲気を決める</h3>
+      <p>十字パッドのつまみを指でなぞると、<strong>下の4つのコードがその場で切り替わります</strong>。理論ではなく「今の気分」で選ぶのがこのアプリの作り方です。</p>
+      <ul>
+        <li><strong>横</strong>：左へ行くほど「切ない」、右へ行くほど「明るい」</li>
+        <li><strong>縦</strong>：上に動かすと、おしゃれな音になります。下はシンプルな音です（上に動かすほどセブンスという音が加わります）</li>
+      </ul>
+    </div>
+    <div class="demo" aria-hidden="true">
+      <div class="pad" id="step1Pad" style="height:210px;">
+        <div class="cross-v"></div><div class="cross-h"></div>
+        <span class="tag topc" id="step1Zone">おだやか</span>
+        <span class="tag tl">バラード</span><span class="tag tr">ゆるポップ</span>
+        <div class="knob" id="step1Knob"><span class="pulse"></span></div>
+        <div class="finger" id="step1Finger"></div>
+      </div>
+      <div class="axis-row"><span class="sad"><span class="dot" style="background:var(--sad)"></span>切ない</span><span style="color:var(--muted);font-size:12.5px;">下：シンプル ／ 上：おしゃれ</span><span class="bright">明るい<span class="dot" style="background:var(--warm)"></span></span></div>
+      <div class="mini-cards" id="step1Cards"></div>
+      <div class="zone-label" id="step1Label">切ない × シンプル</div>
+    </div>
+  </article>
+
+  <!-- STEP 2 -->
+  <article class="step flip">
+    <div class="step-text">
+      <span class="step-num">2</span>
+      <h3>再生ボタンで、コードが順番に鳴る</h3>
+      <p>大きな再生ボタンを押すと、<strong>4コードが順番に鳴ってループ</strong>します。カードをタップすれば、1つだけの試聴もできます。</p>
+      <ul>
+        <li>ドラムも一緒に鳴らせます（単独でもOK）</li>
+        <li>右端のメトロノームは、再生中テンポに合わせて振り子が揺れます。タップでテンポ調整</li>
+      </ul>
+      <p style="margin-top:10px;font-size:13.5px;">※ このページのデモは無音です。実際のアプリでは音が鳴ります。</p>
+    </div>
+    <div class="demo" aria-hidden="true">
+      <div class="mini-cards seq-cards" id="step2Cards" style="margin-top:0;"></div>
+      <div class="playbar">
+        <div class="playbtn"><svg width="20" height="22" viewBox="0 0 20 22"><path d="M2 2 L18 11 L2 20 Z" fill="#fff"/></svg></div>
+        <div class="drumbtn">ドラム <svg width="11" height="12" viewBox="0 0 11 12"><path d="M1 1 L10 6 L1 11 Z" fill="#fff"/></svg></div>
+        <div class="metro">
+          <div class="pendulum"><div class="arm"></div><div class="base"></div></div>
+          <div class="bpm">115 <small>BPM（曲の速さ）</small></div>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <!-- STEP 3 -->
+  <article class="step">
+    <div class="step-text">
+      <span class="step-num">3</span>
+      <h3>気に入ったら、カセットにためる</h3>
+      <p>「＋ カセットを追加」で、<strong>今の進行が列のまま下に保存</strong>されます。最大5個までためられます。</p>
+      <ul>
+        <li>カセットをタップで<strong>選択</strong> → パッドを動かすと、その中身がその場で変わります</li>
+        <li>ハンドルを<strong>ドラッグで並べ替え</strong>。通し再生は並んだ順に流れます</li>
+        <li>テンポは曲全体で1つ。カセットごとに変わることはありません</li>
+      </ul>
+    </div>
+    <div>
+      <div class="demo" aria-hidden="true">
+        <div class="phase-dots" id="phaseDots"><span data-ph="1" class="on">1</span><span data-ph="2">2</span><span data-ph="3">3</span></div>
+        <div class="demo-sub-label" style="margin-top:0;">3a — ためる・選んで変える</div>
+        <p style="font-size:13px;color:var(--muted);margin:2px 0 0;line-height:1.7;">① 追加する → ② カセットを選ぶ → ③ パッドで中身が変わる、の順にゆっくり流れます。</p>
+        <div class="mini-cards" id="step3Main"></div>
+        <div class="edit-banner" id="editBanner">● カセット2を編集中 — パッドを動かすと変わります</div>
+        <div id="cassetteStack">
+          <div class="cassette" id="cas1">
+            <div class="chead"><span class="cnum">1</span><span class="ctitle">カセット 1</span><span class="handle">⠿</span></div>
+            <div class="mini-cards" data-cas="1"></div>
+          </div>
+          <div class="cassette hidden-row" id="cas2">
+            <div class="chead"><span class="cnum">2</span><span class="ctitle">カセット 2</span><span class="handle">⠿</span></div>
+            <div class="mini-cards" data-cas="2"></div>
+          </div>
+          <div class="cassette hidden-row" id="cas3">
+            <div class="chead"><span class="cnum">3</span><span class="ctitle">カセット 3</span><span class="handle">⠿</span></div>
+            <div class="mini-cards" data-cas="3"></div>
+          </div>
+        </div>
+        <div class="add-link">＋ カセットを追加（<span id="casCount">1</span> / 5）</div>
+        <div class="demo-note">※ デモでは3個まで映していますが、実際は5個までためられます。</div>
+      </div>
+      <div class="demo" aria-hidden="true" style="margin-top:14px;">
+        <div class="demo-sub-label" style="margin-top:0;">3b — ドラッグで並べ替える</div>
+        <p style="font-size:13px;color:var(--muted);margin:2px 0 0;line-height:1.7;">ハンドルを掴んで動かすと順番が入れ替わり、通し再生もその順番で流れます。</p>
+        <div id="reorderStack">
+          <div class="cassette" id="casB1">
+            <div class="chead"><span class="cnum">1</span><span class="ctitle">カセット 1</span><span class="handle">⠿</span></div>
+            <div class="mini-cards" data-casb="1"></div>
+          </div>
+          <div class="cassette" id="casB2">
+            <div class="chead"><span class="cnum">2</span><span class="ctitle">カセット 2</span><span class="handle">⠿</span></div>
+            <div class="mini-cards" data-casb="2"></div>
+          </div>
+          <div class="cassette" id="casB3">
+            <div class="chead"><span class="cnum">3</span><span class="ctitle">カセット 3</span><span class="handle">⠿</span></div>
+            <div class="mini-cards" data-casb="3"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <div class="mid-cta">
+    <p>ここまでで、進行づくりの流れはつかめましたか？</p>
+    <a class="cta" href="https://yuichiro-morimoto.github.io/guitar-slider/">アプリを開く <span class="arrow">→</span></a>
+  </div>
+
+  <!-- STEP 4 -->
+  <article class="step flip">
+    <div class="step-text">
+      <span class="step-num">4</span>
+      <h3>お手本から、曲の形を学ぶ</h3>
+      <p>自分で試したあとは「お手本」を開いてみてください。サンプル曲のチップを押すと、<strong>5つのカセットが実曲の流れで埋まります</strong>。</p>
+      <ul>
+        <li>導入 → 展開 → 山場 → 締め、という曲の組み立てが見えます</li>
+        <li>コードが2小節続くなど、均等でない配分もそのまま再現</li>
+        <li>読み込んだあとは自由に編集できます</li>
+      </ul>
+    </div>
+    <div class="demo" aria-hidden="true">
+      <div class="chips">
+        <span class="chip pressing">▶ チェリー風</span>
+        <span class="chip plain">王道ポップ風</span>
+        <span class="chip plain">切ないバラード風</span>
+      </div>
+      <div class="sample-rows playing" id="sampleRows"></div>
+      <div class="through-btn" id="throughBtn">曲を通して再生（並んでいる順）— カセットが順に光ります</div>
+      <p style="font-size:12.5px;color:var(--muted);margin:10px 0 0;line-height:1.7;text-align:center;">幅の広いカードは、長く鳴るコードです（2小節続くなど）。</p>
+    </div>
+  </article>
+
+  <!-- STEP 5 -->
+  <article class="step">
+    <div class="step-text">
+      <span class="step-num">5</span>
+      <h3>譜面で残す・シェアする</h3>
+      <p>できた曲は<strong>コード図つきの画像</strong>で残せます。練習のメモにしたり、SNSに載せたり、友だちに送ってシェアできます。</p>
+      <ul>
+        <li>保存した画像は、練習やSNS投稿にそのまま使えます</li>
+        <li>シェアすれば、相手も同じ曲をそのまま開けます</li>
+      </ul>
+    </div>
+    <div class="demo" aria-hidden="true">
+      <div class="sheet">
+        <div class="stitle">マイソング — コード譜</div>
+        <div class="smeta">カセットの例（最大5個まで）／ 115 BPM（曲の速さ）</div>
+        <div class="mini-cards" id="step5Cards" style="margin-top:0;"></div>
+      </div>
+      <div class="action-row">
+        <div class="action-btn save"><span class="dl-arrow">↓</span> 譜面を保存</div>
+        <div class="action-btn share"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><circle cx="6" cy="12" r="2.6" fill="#fff" stroke="none"/><circle cx="17" cy="5.5" r="2.6" fill="#fff" stroke="none"/><circle cx="17" cy="18.5" r="2.6" fill="#fff" stroke="none"/><path d="M8.3 10.8 L14.8 6.7 M8.3 13.2 L14.8 17.3"/></svg> シェア</div>
+      </div>
+    </div>
+  </article>
+</section>
+
+<!-- ================= FEATURES ================= -->
+<section class="features wrap">
+  <h2>このアプリの特徴</h2>
+  <div class="feat-grid">
+    <div class="feat">
+      <div class="icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#01A1DD" stroke-width="2.2" stroke-linecap="round"><path d="M12 20 V5"/><path d="M6 11 L12 4 L18 11"/></svg></div>
+      <h3>上に動かすほど「おしゃれ」</h3>
+      <p>縦軸の上ではコードにセブンスが入ります。Vのコードは引っ張りの強いドミナント7th（G7）になるなど、度数ごとに正しいセブンスを割り当て。名前・コード図・音がすべて一致します。</p>
+      <div class="axis-fig" aria-hidden="true">
+        <div class="lvl top"><span>Cmaj7</span><span>G7</span><span>Fmaj7</span></div>
+        <div class="riser">▲</div>
+        <div class="lvl bot"><span>C</span><span>G</span><span>F</span></div>
+      </div>
+    </div>
+    <div class="feat">
+      <div class="icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#01A1DD" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="13" r="7.5"/><path d="M12 9.5 V13 L14.5 15"/><path d="M9.5 3.5 H14.5"/></svg></div>
+      <h3>テンポは曲全体でひとつ</h3>
+      <p>カセットをいくつ重ねても、テンポは曲を通して統一。セクションごとに速さが変わって曲が崩れる心配はありません。</p>
+    </div>
+    <div class="feat">
+      <div class="icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#01A1DD" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20 L12 4 L20 20 Z"/><path d="M12 20 V10"/><circle cx="12" cy="8" r="1.6" fill="#01A1DD" stroke="none"/></svg></div>
+      <h3>ドラム＆メトロノーム付き</h3>
+      <p>進行の再生にドラムを重ねられます。メトロノームの振り子は再生中ずっとテンポで揺れるので、目でも拍を追えます。</p>
+    </div>
+    <div class="feat">
+      <div class="icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#01A1DD" stroke-width="2.2" stroke-linecap="round"><rect x="3" y="5" width="18" height="6" rx="2"/><rect x="3" y="14" width="18" height="6" rx="2"/></svg></div>
+      <h3>カセット最大5個で1曲に</h3>
+      <p>気に入った進行を列のままためて、ドラッグで並べ替え。選択したカセットはパッド操作でその場で編集でき、通し再生で曲の流れを確認できます。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FAQ ================= -->
+<section class="faq wrap">
+  <h2>よくある質問</h2>
+  <div class="faq-item"><h3>無料で使えますか？</h3><p>はい、無料で使えます。ブラウザでそのまま開いて、すぐに弾けます。</p></div>
+  <div class="faq-item"><h3>登録やログインは必要ですか？</h3><p>いいえ、登録は不要です。ページを開けばそのまま使えます。</p></div>
+  <div class="faq-item"><h3>ブラウザで使えますか？インストールは必要ですか？</h3><p>ブラウザで使えます。インストールは不要で、スマホでもパソコンでも開けます。</p></div>
+  <div class="faq-item"><h3>ギターを持っていなくても遊べますか？</h3><p>はい、遊べます。画面の中でコードが鳴るので、ギターがなくても進行づくりを楽しめます。コード図も出るので、ギターの練習にも使えます。</p></div>
+</section>
+
+<!-- ================= BOTTOM CTA ================= -->
+<section class="bottom-cta wrap">
+  <h2>まずは、なぞってみてください。</h2>
+  <p>最初の1ドラッグで、最初の進行が生まれます。</p>
+  <a class="cta" href="https://yuichiro-morimoto.github.io/guitar-slider/">アプリを開く <span class="arrow">→</span></a>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p class="made">made by Molly</p>
+    <p>ギター進行スライダー — アコースティックギター専用のコード進行づくりアプリ</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* ---- chord diagrams (strings low->high, fret -1=mute 0=open) ---- */
+  var DIAGRAMS = {
+    "C":     {frets:[-1,3,2,0,1,0]},
+    "Am":    {frets:[-1,0,2,2,1,0]},
+    "F":     {frets:[1,3,3,2,1,1], barre:1},
+    "G":     {frets:[3,2,0,0,0,3]},
+    "Em":    {frets:[0,2,2,0,0,0]},
+    "Dm":    {frets:[-1,-1,0,2,3,1]},
+    "Cmaj7": {frets:[-1,3,2,0,0,0]},
+    "Fmaj7": {frets:[-1,-1,3,2,1,0]},
+    "G7":    {frets:[3,2,0,0,0,1]},
+    "Am7":   {frets:[-1,0,2,0,1,0]},
+    "Dm7":   {frets:[-1,-1,0,2,1,1]},
+    "Em7":   {frets:[0,2,0,0,0,0]},
+    "D7":    {frets:[-1,-1,0,2,1,2]},
+    "E7":    {frets:[0,2,0,1,0,0]}
+  };
+  /* Horizontal chord diagram matching the app: strings are horizontal lines
+     (1st string on top), frets are vertical lines, open/mute marks on the left.
+     frets[] is ordered low string (6th) -> high string (1st); -1 = mute, 0 = open. */
+  function diagram(name){
+    var d = DIAGRAMS[name] || DIAGRAMS["C"];
+    var W=74, H=58, x0=20, y0=8, cw=10, fretsWide=5, sh=8.4;
+    var gridW = fretsWide*cw, gridH = 5*sh;
+    var s='<svg viewBox="0 0 '+W+' '+H+'" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">';
+    /* strings (horizontal) */
+    for(var i=0;i<6;i++){ var y=y0+i*sh; s+='<line x1="'+x0+'" y1="'+y+'" x2="'+(x0+gridW)+'" y2="'+y+'" stroke="#8AA5B5" stroke-width="1"/>'; }
+    /* frets (vertical); nut is the thick first line */
+    for(var f=0;f<=fretsWide;f++){ var x=x0+f*cw; s+='<line x1="'+x+'" y1="'+y0+'" x2="'+x+'" y2="'+(y0+gridH)+'" stroke="#8AA5B5" stroke-width="'+(f===0?3:1)+'"/>'; }
+    /* barre */
+    if(d.barre){ s+='<rect x="'+(x0+(d.barre-0.5)*cw-3.5)+'" y="'+(y0-4)+'" width="7" height="'+(gridH+8)+'" rx="3.5" fill="#01A1DD"/>'; }
+    for(var str=1; str<=6; str++){
+      var fv = d.frets[6-str];
+      var cy = y0 + (str-1)*sh;
+      if(fv===-1){ s+='<text x="'+(x0-14)+'" y="'+(cy+3)+'" font-size="9" fill="#5E7A8C">×</text>'; }
+      else if(fv===0){ s+='<circle cx="'+(x0-8)+'" cy="'+cy+'" r="2.8" fill="none" stroke="#5E7A8C" stroke-width="1.1"/>'; }
+      else if(!(d.barre && fv===d.barre)){ s+='<circle cx="'+(x0+(fv-0.5)*cw)+'" cy="'+cy+'" r="4.3" fill="#01A1DD"/>'; }
+    }
+    s+='</svg>';
+    return s;
+  }
+
+  function fillCards(container, names){
+    if(!container) return;
+    container.innerHTML = names.map(function(n){
+      return '<div class="mini-card"><div class="cname">'+n+'</div><div class="diagram">'+diagram(n)+'</div></div>';
+    }).join("");
+  }
+  function setCards(container, names){
+    if(!container) return;
+    var cards = container.children;
+    for(var i=0;i<cards.length && i<names.length;i++){
+      cards[i].classList.add("fading");
+    }
+    setTimeout(function(){
+      fillCards(container, names);
+    }, 220);
+  }
+
+  /* ---- progression zones ---- */
+  var ZONES = [
+    {key:"sadSimple",   label:"切ない × シンプル",   zone:"バラード",   chords:["Am","F","C","G"]},
+    {key:"sadFancy",    label:"切ない × おしゃれ",   zone:"おしゃれバラード", chords:["Am7","Fmaj7","Cmaj7","G7"]},
+    {key:"brightSimple",label:"明るい × シンプル",   zone:"ゆるポップ", chords:["C","Am","F","G"]},
+    {key:"brightFancy", label:"明るい × おしゃれ",   zone:"おしゃれポップ", chords:["Cmaj7","G7","Fmaj7","G7"]},
+    {key:"midSimple",   label:"おだやか × シンプル", zone:"おだやか",   chords:["C","G","Am","F"]},
+    {key:"midFancy",    label:"おだやか × おしゃれ", zone:"おだやか",   chords:["Cmaj7","Em7","Fmaj7","G7"]}
+  ];
+  function zoneFor(x,y){ /* x,y in 0..1, y: 0=top(fancy) 1=bottom(simple) */
+    var fancy = y < 0.45;
+    if(x < 0.36) return fancy ? ZONES[1] : ZONES[0];
+    if(x > 0.64) return fancy ? ZONES[3] : ZONES[2];
+    return fancy ? ZONES[5] : ZONES[4];
+  }
+
+  function drivePad(padId, knobId, fingerId, cardsId, labelId, zoneId, phase){
+    var pad=document.getElementById(padId), knob=document.getElementById(knobId),
+        finger=document.getElementById(fingerId), cards=document.getElementById(cardsId),
+        label=document.getElementById(labelId), zone=document.getElementById(zoneId);
+    if(!pad || !knob) return null;
+    var currentKey = "";
+    function place(t){
+      var x = 0.5 + 0.36*Math.sin(t*0.45 + phase);
+      var y = 0.5 + 0.28*Math.sin(t*0.72 + phase*1.7 + 1.2);
+      knob.style.left = (x*100)+"%"; knob.style.top = (y*100)+"%";
+      if(finger){ finger.style.left=(x*100)+"%"; finger.style.top=(y*100)+"%"; }
+      var z = zoneFor(x,y);
+      if(z.key !== currentKey){
+        currentKey = z.key;
+        setCards(cards, z.chords);
+        if(label) label.textContent = z.label;
+        if(zone) zone.textContent = z.zone;
+      }
+    }
+    /* initial fill */
+    var z0 = zoneFor(0.5,0.6); currentKey=z0.key; fillCards(cards, z0.chords);
+    if(label) label.textContent=z0.label; if(zone) zone.textContent=z0.zone;
+    if(reduced){ place(1.2); return null; }
+    var start = performance.now();
+    (function loop(now){
+      place((now-start)/1000);
+      requestAnimationFrame(loop);
+    })(start);
+    return null;
+  }
+
+  drivePad("heroPad","heroKnob","heroFinger","heroCards",null,"heroZone",0);
+  drivePad("step1Pad","step1Knob","step1Finger","step1Cards","step1Label","step1Zone",2.1);
+
+  /* ---- step 2 static cards ---- */
+  fillCards(document.getElementById("step2Cards"), ["F","G","Em","Am"]);
+
+  /* ---- step 3 cassettes ---- */
+  fillCards(document.getElementById("step3Main"), ["C","G","Am","F"]);
+  var casData = {1:["Am","F","C","G"], 2:["C","G","Am","F"], 3:["Em","Am","Dm","G"]};
+  Object.keys(casData).forEach(function(k){
+    var c = document.querySelector('[data-cas="'+k+'"]');
+    fillCards(c, casData[k]);
+  });
+  var sampleSets = [
+    ["C","G","Am","Em"],["F","C","F","G"],["C","G","Am","Em"],["F","Em","Dm","G"],["F","G","C","Am"]
+  ];
+  /* uneven bar weights: wider card = longer chord (e.g. 2 bars) */
+  var sampleWeights = [
+    [2,1,1,1],[1,1,2,1],[1,1,1,1],[1.5,1,1,1],[1,1,2,1.5]
+  ];
+  var sampleRows = document.getElementById("sampleRows");
+  if(sampleRows){
+    sampleRows.innerHTML = sampleSets.map(function(set,i){
+      return '<div class="cassette"><div class="chead"><span class="cnum">'+(i+1)+'</span><span class="ctitle">カセット '+(i+1)+'</span><span class="handle">⠿</span></div><div class="mini-cards" data-sample="'+i+'"></div></div>';
+    }).join("");
+    sampleSets.forEach(function(set,i){
+      var box = sampleRows.querySelector('[data-sample="'+i+'"]');
+      fillCards(box, set);
+      var w = sampleWeights[i] || [];
+      for(var j=0;j<box.children.length;j++){ if(w[j]) box.children[j].style.flex = w[j]+" 1 0"; }
+    });
+    /* through-play: cassettes light up one by one */
+    if(!reduced){
+      var rows = sampleRows.querySelectorAll(".cassette");
+      var throughBtn = document.getElementById("throughBtn");
+      var playIdx = -1, playTimer = null;
+      function clearPlay(){ for(var k=0;k<rows.length;k++) rows[k].classList.remove("now-playing"); if(throughBtn) throughBtn.classList.remove("playing"); }
+      function playStep(){
+        clearPlay();
+        playIdx++;
+        if(playIdx >= rows.length){ playIdx = -1; playTimer = setTimeout(playStep, 1400); return; }
+        rows[playIdx].style.opacity = "1";
+        rows[playIdx].classList.add("now-playing");
+        if(throughBtn) throughBtn.classList.add("playing");
+        /* longer cassettes (with a 2-bar chord) stay lit a bit longer */
+        var dur = (sampleWeights[playIdx] && Math.max.apply(null, sampleWeights[playIdx]) >= 2) ? 1900 : 1500;
+        playTimer = setTimeout(playStep, dur);
+      }
+      setTimeout(playStep, 3600);
+    } else {
+      var allRows = sampleRows.querySelectorAll(".cassette");
+      for(var r=0;r<allRows.length;r++) allRows[r].style.opacity="1";
+    }
+  }
+  /* ---- step 3b reorder cards ---- */
+  var casBData = {1:["Am","F","C","G"], 2:["C","G","Am","F"], 3:["Em","Am","Dm","G"]};
+  Object.keys(casBData).forEach(function(k){
+    fillCards(document.querySelector('[data-casb="'+k+'"]'), casBData[k]);
+  });
+
+  /* ---- step 5 sheet ---- */
+  fillCards(document.getElementById("step5Cards"), ["Cmaj7","G7","Fmaj7","G7"]);
+
+  /* ---- step 3a timeline (slow, with pauses + phase dots): add -> select -> edit ---- */
+  var phaseDots = document.getElementById("phaseDots");
+  function setPhase(n){
+    if(!phaseDots) return;
+    var dots = phaseDots.querySelectorAll("span");
+    for(var i=0;i<dots.length;i++){ dots[i].classList.toggle("on", (i+1)===n); }
+  }
+  if(!reduced){
+    var cas1=document.getElementById("cas1"), cas2=document.getElementById("cas2"), cas3=document.getElementById("cas3"),
+        banner=document.getElementById("editBanner"), count=document.getElementById("casCount"),
+        cas2Cards=document.querySelector('[data-cas="2"]'), mainCards=document.getElementById("step3Main");
+    function resetStep3(){
+      cas2.classList.add("hidden-row"); cas3.classList.add("hidden-row");
+      cas1.classList.remove("selected"); cas2.classList.remove("selected");
+      banner.classList.remove("show"); count.textContent="1"; setPhase(1);
+      fillCards(cas2Cards, casData[2]); fillCards(mainCards, ["C","G","Am","F"]);
+    }
+    function step3Loop(){
+      resetStep3();
+      /* phase 1: add cassettes slowly, with a beat between each */
+      setTimeout(function(){ cas2.classList.remove("hidden-row"); count.textContent="2"; }, 2200);
+      setTimeout(function(){ cas3.classList.remove("hidden-row"); count.textContent="3"; }, 4400);
+      /* pause, then phase 2: select */
+      setTimeout(function(){ setPhase(2); cas2.classList.add("selected"); banner.classList.add("show"); }, 6600);
+      /* pause, then phase 3: contents change to sevenths */
+      setTimeout(function(){ setPhase(3); setCards(mainCards, ["Cmaj7","G7","Fmaj7","G7"]); setCards(cas2Cards, ["Cmaj7","G7","Fmaj7","G7"]); }, 9200);
+      /* hold so the change can be read, then loop */
+      setTimeout(step3Loop, 13800);
+    }
+    step3Loop();
+    /* ---- step 3b timeline: drag to reorder, on its own slower loop ---- */
+    var casB1=document.getElementById("casB1"), casB2=document.getElementById("casB2");
+    function reorderLoop(){
+      if(!casB1 || !casB2) return;
+      casB1.classList.remove("dragging"); casB1.style.transform=""; casB2.style.transform="";
+      casB1.style.transition=""; casB2.style.transition="";
+      setTimeout(function(){ casB1.classList.add("dragging"); }, 1200);
+      setTimeout(function(){
+        var h = casB1.offsetHeight + 10;
+        casB1.style.transition="transform .9s ease"; casB2.style.transition="transform .9s ease";
+        casB1.style.transform="translateY("+h+"px)"; casB2.style.transform="translateY(-"+h+"px)";
+      }, 2000);
+      setTimeout(function(){ casB1.classList.remove("dragging"); }, 3400);
+      setTimeout(reorderLoop, 5600);
+    }
+    reorderLoop();
+  } else {
+    document.getElementById("cas2").classList.remove("hidden-row");
+    document.getElementById("cas3").classList.remove("hidden-row");
+    document.getElementById("casCount").textContent="3";
+    setPhase(3);
+  }
+})();
+</script>
+</body>
+</html>
